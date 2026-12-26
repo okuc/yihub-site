@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GStart 场景配方（32 个现成示例 + 改法） — GStart 使用手册</title><meta name="description" content="按场景分组的现成配方，每个都写了做什么、用哪些模块、怎么改成你的。"><meta name="theme-color" content="#ffffff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='700' fill='%23fff' text-anchor='middle'%3Ey%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="/yihub-site/assets/styles.css"><style>.gsnav[data-astro-cid-l7yw4u6c]{position:sticky;top:68px;z-index:60;background:#ffffffeb;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}.gsnav-inner[data-astro-cid-l7yw4u6c]{display:flex;align-items:center;gap:28px;height:58px}.gsnav-brand[data-astro-cid-l7yw4u6c]{display:inline-flex;align-items:center;gap:9px;font-weight:750;font-size:.92rem;color:var(--ink);white-space:nowrap}.gsnav-mark[data-astro-cid-l7yw4u6c]{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#0b1220;color:#fff;font-family:var(--mono);font-size:12px;font-weight:800}.gsnav-links[data-astro-cid-l7yw4u6c]{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}.gsnav-links[data-astro-cid-l7yw4u6c]::-webkit-scrollbar{display:none}.gsnav-link[data-astro-cid-l7yw4u6c]{display:inline-flex;align-items:baseline;gap:7px;padding:7px 13px;border-radius:9px;font-size:.86rem;color:var(--muted);white-space:nowrap;transition:background .2s ease,color .2s ease}.gsnav-link[data-astro-cid-l7yw4u6c] b[data-astro-cid-l7yw4u6c]{font-weight:600}.gsnav-link[data-astro-cid-l7yw4u6c] span[data-astro-cid-l7yw4u6c]{font-size:.72rem;color:var(--muted-2)}.gsnav-link[data-astro-cid-l7yw4u6c]:hover{background:#f2f5fa;color:var(--ink)}.gsnav-link[data-astro-cid-l7yw4u6c].active{background:var(--brand-soft);color:var(--brand)}.gsnav-link[data-astro-cid-l7yw4u6c].active span[data-astro-cid-l7yw4u6c]{color:var(--brand);opacity:.7}@media(max-width:720px){.gsnav-inner[data-astro-cid-l7yw4u6c]{gap:12px;height:52px}.gsnav-brand[data-astro-cid-l7yw4u6c] span[data-astro-cid-l7yw4u6c]:last-child{display:none}.gsnav-link[data-astro-cid-l7yw4u6c] span[data-astro-cid-l7yw4u6c]{display:none}}
+.crumb[data-astro-cid-4i75ugx4]{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.78rem;color:var(--muted-2);margin-bottom:18px}.crumb[data-astro-cid-4i75ugx4] a[data-astro-cid-4i75ugx4]{color:var(--muted)}.crumb[data-astro-cid-4i75ugx4] a[data-astro-cid-4i75ugx4]:hover{color:var(--brand)}.doc-section[data-astro-cid-4i75ugx4]{padding:40px 0 72px}.doc-layout[data-astro-cid-4i75ugx4]{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}.doc-aside[data-astro-cid-4i75ugx4]{position:sticky;top:146px;display:grid;gap:14px}.doc-toc[data-astro-cid-4i75ugx4] h2[data-astro-cid-4i75ugx4]{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);margin-bottom:10px}.doc-toc[data-astro-cid-4i75ugx4] ul[data-astro-cid-4i75ugx4]{display:grid;gap:3px;border-left:1px solid var(--line)}.doc-toc[data-astro-cid-4i75ugx4] li[data-astro-cid-4i75ugx4]{padding-left:12px}.doc-toc[data-astro-cid-4i75ugx4] a[data-astro-cid-4i75ugx4]{display:block;padding:3px 0;font-size:.82rem;color:var(--muted);line-height:1.5;transition:color .2s ease}.doc-toc[data-astro-cid-4i75ugx4] a[data-astro-cid-4i75ugx4]:hover{color:var(--brand)}.doc-aside-tip[data-astro-cid-4i75ugx4]{font-size:.78rem;color:var(--muted);padding:12px 14px;border-radius:10px;background:#f8fafd;border:1px solid var(--line);line-height:1.6}.doc-aside-tip[data-astro-cid-4i75ugx4] a[data-astro-cid-4i75ugx4]{color:var(--brand);font-weight:600}.doc-pager[data-astro-cid-4i75ugx4]{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}.pager-item[data-astro-cid-4i75ugx4]{display:grid;gap:4px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s ease,transform .2s ease}.pager-item[data-astro-cid-4i75ugx4] span[data-astro-cid-4i75ugx4]{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--muted-2)}.pager-item[data-astro-cid-4i75ugx4] b[data-astro-cid-4i75ugx4]{font-size:.88rem;font-weight:650;color:var(--ink)}.pager-item[data-astro-cid-4i75ugx4].next{text-align:right}a[data-astro-cid-4i75ugx4].pager-item:hover{border-color:var(--brand-line);transform:translateY(-2px)}.pager-item[data-astro-cid-4i75ugx4].is-empty{opacity:.5}@media(max-width:1024px){.doc-layout[data-astro-cid-4i75ugx4]{grid-template-columns:1fr;gap:28px}.doc-aside[data-astro-cid-4i75ugx4]{position:static}.doc-toc[data-astro-cid-4i75ugx4] ul[data-astro-cid-4i75ugx4]{grid-template-columns:repeat(2,minmax(0,1fr));display:grid;border-left:none}.doc-toc[data-astro-cid-4i75ugx4] li[data-astro-cid-4i75ugx4]{padding-left:0}}@media(max-width:640px){.doc-pager[data-astro-cid-4i75ugx4]{grid-template-columns:1fr}.pager-item[data-astro-cid-4i75ugx4].next{text-align:left}.doc-toc[data-astro-cid-4i75ugx4] ul[data-astro-cid-4i75ugx4]{grid-template-columns:1fr}}
+</style></head> <body> <div class="bg-fx" aria-hidden="true"></div> <header id="site-header"> <div class="container nav-inner"> <a class="logo" href="/yihub-site/" aria-label="yihub.cc 首页"> <span class="logo-mark" aria-hidden="true">Y</span> <span>yihub.cc</span> </a> <nav class="nav-links" aria-label="主导航"> <a href="/yihub-site/products.html" class="active" aria-current="page">产品矩阵</a><a href="/yihub-site/services.html">服务范围</a><a href="/yihub-site/about.html">关于</a><a href="/yihub-site/changelog.html">更新日志</a> </nav> <div class="nav-actions"> <a class="btn btn-primary" href="/yihub-site/contact.html">微信咨询</a> </div> <button class="menu-btn" id="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu"> <span></span><span></span><span></span> </button> </div> <nav class="mobile-menu" id="mobile-menu" aria-label="移动端导航"> <a href="/yihub-site/">首页</a> <a href="/yihub-site/products.html" class="active" aria-current="page">产品矩阵</a><a href="/yihub-site/services.html">服务范围</a><a href="/yihub-site/about.html">关于</a><a href="/yihub-site/changelog.html">更新日志</a> <a class="btn btn-primary btn-block" href="/yihub-site/contact.html">微信咨询</a> </nav> </header> <main id="top">  <section class="page-hero" data-astro-cid-4i75ugx4> <div class="container" data-astro-cid-4i75ugx4> <nav class="crumb" aria-label="面包屑" data-astro-cid-4i75ugx4> <a href="/yihub-site/gstart/" data-astro-cid-4i75ugx4>GStart</a> <span aria-hidden="true" data-astro-cid-4i75ugx4>/</span> <a href="/yihub-site/gstart/manual/" data-astro-cid-4i75ugx4>使用手册</a> <span aria-hidden="true" data-astro-cid-4i75ugx4>/</span> <span aria-current="page" data-astro-cid-4i75ugx4>GStart 场景配方（32 个现成示例 + 改法）</span> </nav> <div class="sec-head reveal" data-astro-cid-4i75ugx4> <h1 data-astro-cid-4i75ugx4>GStart 场景配方（32 个现成示例 + 改法）</h1> <p class="sec-sub" data-astro-cid-4i75ugx4>按场景分组的现成配方，每个都写了做什么、用哪些模块、怎么改成你的。</p> </div> </div> </section> <nav class="gsnav" aria-label="GStart 内容导航" data-astro-cid-l7yw4u6c> <div class="container gsnav-inner" data-astro-cid-l7yw4u6c> <a class="gsnav-brand" href="/yihub-site/gstart/" data-astro-cid-l7yw4u6c> <span class="gsnav-mark" aria-hidden="true" data-astro-cid-l7yw4u6c>G</span> <span data-astro-cid-l7yw4u6c>GStart</span> </a> <div class="gsnav-links" data-astro-cid-l7yw4u6c> <a href="/yihub-site/gstart/" class="gsnav-link" data-astro-cid-l7yw4u6c> <b data-astro-cid-l7yw4u6c>产品介绍</b> <span data-astro-cid-l7yw4u6c>能做什么</span> </a><a href="/yihub-site/gstart/manual/" class="gsnav-link active" aria-current="page" data-astro-cid-l7yw4u6c> <b data-astro-cid-l7yw4u6c>使用手册</b> <span data-astro-cid-l7yw4u6c>小白也能上手</span> </a><a href="/yihub-site/gstart/help/" class="gsnav-link" data-astro-cid-l7yw4u6c> <b data-astro-cid-l7yw4u6c>模块 API</b> <span data-astro-cid-l7yw4u6c>92 个模块</span> </a> </div> </div> </nav> <section class="doc-section" data-astro-cid-4i75ugx4> <div class="container doc-layout" data-astro-cid-4i75ugx4> <aside class="doc-aside" data-astro-cid-4i75ugx4> <div class="doc-toc" data-astro-cid-4i75ugx4> <h2 data-astro-cid-4i75ugx4>本页目录</h2> <ul data-astro-cid-4i75ugx4> <li data-astro-cid-4i75ugx4><a href="#a-选中文字立刻处理用得最多" data-astro-cid-4i75ugx4>A. 选中文字立刻处理（用得最多）</a></li><li data-astro-cid-4i75ugx4><a href="#b-搜索与打开网址" data-astro-cid-4i75ugx4>B. 搜索与打开网址</a></li><li data-astro-cid-4i75ugx4><a href="#c-剪贴板与常用语" data-astro-cid-4i75ugx4>C. 剪贴板与常用语</a></li><li data-astro-cid-4i75ugx4><a href="#d-日期时间与提醒" data-astro-cid-4i75ugx4>D. 日期、时间与提醒</a></li><li data-astro-cid-4i75ugx4><a href="#e-文件与系统" data-astro-cid-4i75ugx4>E. 文件与系统</a></li><li data-astro-cid-4i75ugx4><a href="#f-窗口与界面自动化" data-astro-cid-4i75ugx4>F. 窗口与界面自动化</a></li><li data-astro-cid-4i75ugx4><a href="#g-三个进阶拼装思路不在内置示例里自己搭" data-astro-cid-4i75ugx4>G. 三个进阶拼装思路（不在内置示例里，自己搭）</a></li><li data-astro-cid-4i75ugx4><a href="#改造配方的通用小贴士" data-astro-cid-4i75ugx4>改造配方的通用小贴士</a></li> </ul> </div> <div class="doc-aside-tip" data-astro-cid-4i75ugx4>
+查某个模块的参数？<a href="/yihub-site/gstart/help/" data-astro-cid-4i75ugx4>模块 API 帮助 →</a> </div> </aside> <article class="doc" data-astro-cid-4i75ugx4> <blockquote>
+<p>这些配方都已经内置在软件里：<strong>动作工作台 → 工具栏「示例动作」→ 点一个载入 → 改参数 → 校验 → 试运行 → 保存</strong>。
+每个配方都可以直接当模板改；下表“怎么改成你的”写的是最常见的改动点。
+模块参数细节见《模块参考手册.md》。</p>
+</blockquote>
+<hr>
+<h2 id="a-选中文字立刻处理用得最多">A. 选中文字立刻处理（用得最多）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>配方（示例名）</th>
+<th>做什么</th>
+<th>用到的模块</th>
+<th>怎么改成你的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>选中转大写</td>
+<td>选中文字 → 转大写 → 替换回原窗口</td>
+<td>获取选中的文本 → 文本处理 → 发送文本到窗口</td>
+<td>把「处理方式」换成转小写 / 去空白 / 全角转半角，就成了别的变体</td>
+</tr>
+<tr>
+<td>5</td>
+<td>清理格式</td>
+<td>去掉选中文字首尾空白再发回</td>
+<td>获取选中的文本 → 文本处理(trim) → 发送文本到窗口</td>
+<td>可在中间再插一步「文本处理」串联多种清理</td>
+</tr>
+<tr>
+<td>6</td>
+<td>全角转半角</td>
+<td>全角字母数字转半角</td>
+<td>获取选中的文本 → 文本处理(toHalf) → 发送文本到窗口</td>
+<td>适合整理从 PDF、富文本里复制出来的文字</td>
+</tr>
+<tr>
+<td>7</td>
+<td>字数统计</td>
+<td>统计选中文字的字符数并弹窗</td>
+<td>获取选中的文本 → 字数统计 → 弹窗提示或确认</td>
+<td>弹窗正文默认显示“字符数：{chars}”，可改成 <code>{chars}</code>、<code>{lines}</code>、<code>{chineseChars}</code> 任意输出</td>
+</tr>
+<tr>
+<td>8</td>
+<td>合并成一行</td>
+<td>把选中的多行文字合并成一行</td>
+<td>获取选中的文本 → 文本处理(mergeLines) → 发送文本到窗口</td>
+<td>适合整理换行错乱的地址、摘要</td>
+</tr>
+<tr>
+<td>9</td>
+<td>按行排序</td>
+<td>按行拆开、排序后再拼回</td>
+<td>获取选中的文本 → 拆分文本 → 列表操作(sort) → 合并成文本 → 发送文本到窗口</td>
+<td>把「列表操作」的操作换成去重 / 反转 / 取数量；「拆分」的分隔符可改逗号、分号</td>
+</tr>
+<tr>
+<td>10</td>
+<td>提取数字</td>
+<td>把选中文字里的连续数字全部找出来</td>
+<td>获取选中的文本 → 正则匹配/替换 → 弹窗提示或确认</td>
+<td>把正则改成 <code>[A-Za-z]+</code> 可提取英文；<code>[0-9]{11}</code> 可提取手机号；弹窗可换成「写入剪贴板文本」</td>
+</tr>
+<tr>
+<td>11</td>
+<td>转为Base64</td>
+<td>选中文字转 Base64 并复制</td>
+<td>获取选中的文本 → Base64 编码 → 写入剪贴板文本</td>
+<td>适合给接口、配置填编码串</td>
+</tr>
+<tr>
+<td>12</td>
+<td>解码Base64</td>
+<td>选中的 Base64 还原成原文并发回窗口</td>
+<td>获取选中的文本 → Base64 解码 → 发送文本到窗口</td>
+<td>先复制要解码的内容，选中它再运行</td>
+</tr>
+<tr>
+<td>13</td>
+<td>URL编码</td>
+<td>选中文字做 URL 编码并复制</td>
+<td>获取选中的文本 → URL 编码 → 写入剪贴板文本</td>
+<td>拼接口参数时用</td>
+</tr>
+<tr>
+<td>29</td>
+<td>划词引用</td>
+<td>选中的多行文字每行前加 <code>> </code> 后替换回原窗口</td>
+<td>获取选中的文本 → Markdown 引用（扩展模块）→ 发送文本到窗口</td>
+<td>需加载 <code>extensions/demo-text</code>；可在「前缀」里换 <code>- </code>、<code>// </code> 等，或把触发规则设为「划词图标」</td>
+</tr>
+<tr>
+<td>30</td>
+<td>划词标题大小写</td>
+<td>选中英文按单词首字母大写后替换回原窗口</td>
+<td>获取选中的文本 → 大小写转换（扩展模块）→ 发送文本到窗口</td>
+<td>需加载 <code>extensions/demo-text</code>；把扩展模块「方式」改成大写 / 小写即可切换</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b-搜索与打开网址">B. 搜索与打开网址</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>配方（示例名）</th>
+<th>做什么</th>
+<th>用到的模块</th>
+<th>怎么改成你的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26</td>
+<td>确认打开</td>
+<td>先弹确认框，点确定才打开网站</td>
+<td>弹窗提示或确认 → 打开网址</td>
+<td>适合防误触；「类型」选「需要确认」</td>
+</tr>
+<tr>
+<td>31</td>
+<td>划词搜索</td>
+<td>选中文字 → 依次用百度、必应、搜狗搜索（自动 URL 编码）</td>
+<td>获取选中的文本 → 打开网址 ×3</td>
+<td>想只留某一个引擎，删掉对应的「打开网址」步骤即可；把网址换成谷歌/站内搜索地址时保留 <code>{text}</code> 占位</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c-剪贴板与常用语">C. 剪贴板与常用语</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>配方（示例名）</th>
+<th>做什么</th>
+<th>用到的模块</th>
+<th>怎么改成你的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>常用语-你好</td>
+<td>一键发送预设话术</td>
+<td>发送文本到窗口</td>
+<td>把「内容」换成你的常用回复，复制动作多存几条，绑到面板/热键上</td>
+</tr>
+<tr>
+<td>15</td>
+<td>看剪贴板</td>
+<td>弹窗显示剪贴板里的文字</td>
+<td>读取剪贴板文本 → 弹窗提示或确认</td>
+<td>想顺手清空格式，可在后面接「写入剪贴板文本」</td>
+</tr>
+<tr>
+<td>16</td>
+<td>存剪贴板图</td>
+<td>把剪贴板里的图片存到桌面 BMP</td>
+<td>获取系统文件夹 → 保存剪贴板图片 → 弹窗提示或确认</td>
+<td>把「获取系统文件夹」的文件夹换成「图片」「文档」等；BMP 可用画图/看图软件另存 PNG</td>
+</tr>
+<tr>
+<td>24</td>
+<td>输入并发送</td>
+<td>弹输入框让你打字，再把内容发到刚才的窗口</td>
+<td>用户输入 → 发送文本到窗口</td>
+<td>适合往固定表单里逐项填写时当“话术输入器”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d-日期时间与提醒">D. 日期、时间与提醒</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>配方（示例名）</th>
+<th>做什么</th>
+<th>用到的模块</th>
+<th>怎么改成你的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>复制时间</td>
+<td>当前时间格式化后复制到剪贴板</td>
+<td>运行 JS/TS 脚本 → 写入剪贴板文本</td>
+<td>把脚本里的 <code>toLocaleString('zh-CN')</code> 换成 <code>toLocaleDateString</code> 等可改格式</td>
+</tr>
+<tr>
+<td>14</td>
+<td>复制日期</td>
+<td>复制 <code>2026-12-20</code> 这种日期</td>
+<td>日期时间 → 写入剪贴板文本</td>
+<td>改「格式」里的占位符（<code>%Y</code> 年 <code>%m</code> 月 <code>%d</code> 日）</td>
+</tr>
+<tr>
+<td>23</td>
+<td>现在几点</td>
+<td>弹窗显示当前日期时间</td>
+<td>日期时间 → 弹窗提示或确认</td>
+<td>常用于动作开头向用户确认“现在执行吗”</td>
+</tr>
+<tr>
+<td>21</td>
+<td>响铃提醒</td>
+<td>播放系统提示音并弹窗</td>
+<td>播放提示音 → 弹窗提示或确认</td>
+<td>结合触发页的定时/计划任务即可当闹钟</td>
+</tr>
+<tr>
+<td>25</td>
+<td>延时提醒</td>
+<td>等 3 秒后弹窗提醒</td>
+<td>等待时间 → 弹窗提示或确认</td>
+<td>改「等待时间」的毫秒数，适合倒计时提醒</td>
+</tr>
+</tbody>
+</table>
+<h2 id="e-文件与系统">E. 文件与系统</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>配方（示例名）</th>
+<th>做什么</th>
+<th>用到的模块</th>
+<th>怎么改成你的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17</td>
+<td>数桌面文件</td>
+<td>统计桌面上有多少个文件并弹窗</td>
+<td>获取系统文件夹 → 列出目录 → 弹窗提示或确认</td>
+<td>把「列出目录」的目录换成任意文件夹；勾选「文件名包含」可只数某种文件</td>
+</tr>
+<tr>
+<td>18</td>
+<td>打开下载</td>
+<td>一键打开“下载”文件夹</td>
+<td>获取系统文件夹 → 运行程序或打开文件</td>
+<td>把「文件夹」换成桌面、文档、图片、临时目录等</td>
+</tr>
+<tr>
+<td>19</td>
+<td>搜文档PDF</td>
+<td>在“文档”里递归找 PDF 并列出</td>
+<td>获取系统文件夹 → 搜索文件 → 弹窗提示或确认</td>
+<td>把「文件名关键字」改成 <code>.xlsx</code>、<code>.jpg</code> 等；「最大深度」「最多返回」控制范围与速度</td>
+</tr>
+<tr>
+<td>22</td>
+<td>读文本</td>
+<td>读取指定文本文件并弹窗显示内容</td>
+<td>读取文本文件 → 弹窗提示或确认</td>
+<td>先把路径换成真实文件；中文乱码时把「编码」改成 GBK</td>
+</tr>
+<tr>
+<td>27</td>
+<td>延迟截屏</td>
+<td>等 3 秒后把主屏幕截图存到“文档”</td>
+<td>等待时间 → 获取系统文件夹 → 屏幕截图 → 弹窗提示或确认</td>
+<td>延迟时间可调；路径可以改成桌面或其他目录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="f-窗口与界面自动化">F. 窗口与界面自动化</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>配方（示例名）</th>
+<th>做什么</th>
+<th>用到的模块</th>
+<th>怎么改成你的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>看前台窗口</td>
+<td>弹窗显示当前前台窗口的标题和进程名</td>
+<td>获取前台窗口信息 → 弹窗提示或确认</td>
+<td>用来摸清“我要操作的程序进程名叫什么”，为其它自动化做准备</td>
+</tr>
+<tr>
+<td>28</td>
+<td>自动登录</td>
+<td>启动程序 → 等窗口 → 填账号密码 → 点登录</td>
+<td>运行脚本/程序 → 等待窗口出现 → 填写界面元素 ×2 → 点击界面元素</td>
+<td>把程序路径、“用户名/密码”输入框名称、“登录”按钮名称换成目标程序的真实名称；不确定控件名先用「列出窗口控件」查，或用输入框旁的「拾取」按钮</td>
+</tr>
+<tr>
+<td>32</td>
+<td>九九乘法表</td>
+<td>打开 Excel，新建空白工作簿并填入下三角九九乘法表（纯可视化步骤，无脚本）</td>
+<td>赋值 → 重复（固定次数）×2 → 运行程序或打开文件 → 等待窗口出现 → 激活窗口 → 多步骤输入 → 发送文本到窗口</td>
+<td>需要本机安装 Excel；在编辑器里把外层「重复」次数和换行条件里的 <code>8</code> 同步改掉即可换阶数；Excel 路径按 PATH / App Paths 自动解析，找不到时可填「备用路径」</td>
+</tr>
+<tr>
+<td>33</td>
+<td>九九乘法表（脚本版）</td>
+<td>同上，但用一段 JS/TS 脚本生成表格，适合想自己改写生成逻辑的用户</td>
+<td>运行 JS/TS 脚本 → 运行程序或打开文件 → 等待窗口出现 → 激活窗口 → 多步骤输入 → 发送文本到窗口</td>
+<td>脚本里的 <code>9</code> 可改成别的阶数；普通用户直接用第 32 个纯步骤版本即可</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="g-三个进阶拼装思路不在内置示例里自己搭">G. 三个进阶拼装思路（不在内置示例里，自己搭）</h2>
+<ol>
+<li>
+<p><strong>AI 翻译 / 改写选中文字并替换回窗口</strong>
+步骤：获取选中的文本 → 调用 AI 大模型（提示词写“把下面文字翻译成英文：<code>{text}</code>”）→ 发送文本到窗口（内容填 AI 的输出变量）。
+前提：已在主窗口「设置 → AI 大模型」选好服务商并填好 API Key（默认 DeepSeek / <code>deepseek-flash</code>，也可选通义千问、Kimi 等，输入后自动保存，所有 AI 功能共用）。</p>
+</li>
+<li>
+<p><strong>逐行处理文本（循环）</strong>
+步骤：获取选中的文本 → 拆分文本为列表（输出存 <code>lines</code>）→ 每个（遍历 <code>lines</code>）→ 循环体里用 <code>{item}</code> 做处理（如文本处理、匹配替换）→ 合并成文本 → 发送文本到窗口。
+拆开理解：<code>每个</code> 会自动把当前行放进 <code>{item}</code>、序号放进 <code>{index}</code>。</p>
+</li>
+<li>
+<p><strong>每天定时备份某文件夹</strong>
+步骤：新建动作，用「运行程序或打开文件」或「运行外部脚本」（PowerShell 的 <code>Copy-Item</code> / <code>robocopy</code>）完成复制 → 保存后在「触发」页或「计划任务」里设为每天固定时间运行。
+路径建议用「获取系统文件夹」拿用户目录，避免写死 <code>C:\Users\你的名字</code>。</p>
+</li>
+</ol>
+<hr>
+<h2 id="改造配方的通用小贴士">改造配方的通用小贴士</h2>
+<ul>
+<li><strong>先复制再改</strong>：载入示例后保存成新动作，原示例不受影响。</li>
+<li><strong>改路径优先用「获取系统文件夹」</strong>：桌面/文档/下载这些目录不同电脑不一样，先取路径再拼文件名（插值 <code>{dir}\文件名</code>）。</li>
+<li><strong>不确定就点校验</strong>：校验会指出缺少的必填参数、未声明的变量、写错的正则/表达式。</li>
+<li><strong>一次只加一步</strong>：改完一步就试运行一次，出错时看「执行记录」定位到具体步骤最快。</li>
+<li><strong>敏感步骤多确认</strong>：删除文件、结束进程、写注册表、运行外部脚本，建议先弹窗确认再执行。</li>
+</ul> </article> </div> <div class="container" data-astro-cid-4i75ugx4> <nav class="doc-pager" aria-label="手册翻页" data-astro-cid-4i75ugx4> <a class="pager-item" href="/yihub-site/gstart/manual/basics.html" data-astro-cid-4i75ugx4> <span data-astro-cid-4i75ugx4>上一篇</span> <b data-astro-cid-4i75ugx4>GStart 小白手册（不写代码也能做自动化）</b> </a> <a class="pager-item next" href="/yihub-site/gstart/help/" data-astro-cid-4i75ugx4> <span data-astro-cid-4i75ugx4>下一步</span> <b data-astro-cid-4i75ugx4>去模块 API 帮助</b> </a> </nav> </div> </section>  </main> <footer> <div class="container"> <div class="footer-grid"> <div class="footer-brand"> <a class="logo" href="/yihub-site/"> <span class="logo-mark" aria-hidden="true">Y</span> <span>yihub.cc</span> </a> <p>软件产品与定制开发服务。把想法做成能长期运行的产品，持续更新。</p> </div> <div class="footer-col"> <h4>产品与服务</h4> <ul> <li><a href="/yihub-site/products.html">产品矩阵</a></li> <li><a href="/yihub-site/gstart/">GStart · 极速启动</a></li> <li><a href="/yihub-site/gstart/manual/">GStart 使用手册</a></li> <li><a href="/yihub-site/gstart/help/">GStart 模块 API</a></li> <li><a href="/yihub-site/services.html#services">微信小程序</a></li><li><a href="/yihub-site/services.html#services">移动 App</a></li><li><a href="/yihub-site/services.html#services">桌面软件</a></li><li><a href="/yihub-site/services.html#services">网站建设</a></li><li><a href="/yihub-site/services.html#services">管理系统</a></li> </ul> </div> <div class="footer-col"> <h4>更多</h4> <ul> <li><a href="/yihub-site/services.html#engage">合作方式</a></li><li><a href="/yihub-site/services.html#process">合作流程</a></li><li><a href="/yihub-site/about.html">关于</a></li><li><a href="/yihub-site/about.html#tech">技术能力</a></li><li><a href="/yihub-site/changelog.html">更新日志</a></li><li><a href="/yihub-site/contact.html#faq">常见问题</a></li><li><a href="/yihub-site/contact.html">微信咨询</a></li> </ul> </div> </div> <div class="footer-bottom"> <span>© <span id="year">2026</span> yihub.cc · 软件产品与定制开发</span> <span>小程序 · App · 桌面软件 · 网站 · 管理系统 · AI 技能</span> </div> </div> </footer> <script src="/yihub-site/assets/main.js"></script> </body> </html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base64 编码 - GStart 模块帮助</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f8fb;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--accent-soft:#eff6ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--line:#334155;--accent:#60a5fa;--accent-soft:#1e3a8a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{margin-bottom:18px}.crumb{color:var(--muted);font-size:12px;margin-bottom:6px}h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);font-size:13px}code{font-family:Consolas,"Cascadia Mono",monospace;background:var(--accent-soft);color:var(--accent);padding:1px 5px;border-radius:4px;font-size:12.5px;word-break:break-all}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.tip{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 6px 6px 0;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--accent-soft);white-space:nowrap}
+.tag{display:inline-block;padding:0 6px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:11px;line-height:18px;white-space:nowrap}
+.tag.req{background:#fee4e2;color:#b42318}.tag.opt{background:#f1f5f9;color:var(--muted)}
+li{margin-bottom:5px}.optline{color:var(--muted);font-size:12px}.param{scroll-margin-top:16px}.param h3{font-size:14px;margin:0 0 4px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.cat h2{margin-bottom:8px}.mods{display:flex;flex-direction:column;gap:4px}
+.mods a{padding:5px 8px;border-radius:6px;display:flex;justify-content:space-between;gap:10px}.mods a:hover{background:var(--accent-soft);text-decoration:none}.mods small{color:var(--muted)}
+footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:640px){.wrap{padding:16px 12px 40px}h1{font-size:20px}th,td{padding:5px 6px;font-size:12px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="crumb"><a href="../index.html">模块目录</a> / 网络服务</div>
+<h1>Base64 编码</h1><div class="sub">模块标识：<code>net.base64Encode</code> · 分类：网络服务</div></header>
+<section class="card"><h2>做什么</h2><p>把文本转成 Base64。</p></section>
+<section class="card"><h2>输入参数（1）</h2>
+<table><tr><th>参数</th><th>必填</th><th>控件</th><th>默认值</th><th>说明</th></tr><tr class="param" id="param-text">
+<td><b>待编码文本</b><br><code>text</code></td>
+<td><span class="tag req">必填</span></td>
+<td>文本</td><td>—</td>
+<td>要编码的原文文本 填任意文本：一句话、一个词、一个网址或一段路径都可以。</td></tr>
+</table></section><section class="card"><h2>输出变量（1）</h2>
+<table><tr><th>输出</th><th>类型</th><th>说明</th></tr><tr class="param" id="output-value">
+<td><b>编码结果</b><br><code>value</code></td>
+<td>文本</td>
+<td>在输出右侧填变量名，运行后结果写入该变量。</td></tr>
+</table></section>
+<section class="card">
+  <h2>参数怎么填</h2>
+  <p>每个参数都有四种填法，在输入框上切换即可；也可以直接在框里敲前缀快速切换。</p>
+  <ul>
+    <li><b>固定</b>：直接输入内容，运行时原样使用。例：<code>500</code>、<code>C:\a.txt</code></li>
+    <li><b>变量</b>：取另一个变量的当前值，填变量名（显示为 <code>@变量名</code>），变量要在「变量」区或前面步骤的输出里定义。</li>
+    <li><b>插值</b>：把文字和变量拼在一起，写带 <code>{变量}</code> 的文本（显示为 <code>$$</code> 开头），例：<code>$$今天{date}</code>；可用 <code>{name:trim:upper}</code> 串联管道（upper / lower / trim / len / lines / json / quote）。</li>
+    <li><b>表达式</b>：做计算或判断，写 <code>$=</code> 开头的式子，例：<code>$=len(text) &gt; 3</code>；支持 <code>+ - * / %</code>、比较、「&amp;&amp;」「||」「!」、「? :」、「??」，常用函数：len upper lower trim contains startsWith endsWith indexOf sub split join replace num int str abs floor ceil round sqrt pow min max if lines。</li>
+    <li><b>快捷写法</b>：在输入框最前面敲 <code>@</code>、<code>$$</code>、<code>$=</code> 会自动切成对应方式。</li>
+    <li><b>拾取</b>：文本类参数右侧的「拾取」按钮拖到目标控件上，松开会把控件信息自动填进输入框。</li>
+  </ul>
+</section>
+<footer>由 GStart 从模块定义自动生成 · 与当前版本模块一一对应</footer>
+</div></body>
+</html>

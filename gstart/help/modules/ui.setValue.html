@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>填写界面元素 - GStart 模块帮助</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f8fb;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--accent-soft:#eff6ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--line:#334155;--accent:#60a5fa;--accent-soft:#1e3a8a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{margin-bottom:18px}.crumb{color:var(--muted);font-size:12px;margin-bottom:6px}h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);font-size:13px}code{font-family:Consolas,"Cascadia Mono",monospace;background:var(--accent-soft);color:var(--accent);padding:1px 5px;border-radius:4px;font-size:12.5px;word-break:break-all}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.tip{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 6px 6px 0;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--accent-soft);white-space:nowrap}
+.tag{display:inline-block;padding:0 6px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:11px;line-height:18px;white-space:nowrap}
+.tag.req{background:#fee4e2;color:#b42318}.tag.opt{background:#f1f5f9;color:var(--muted)}
+li{margin-bottom:5px}.optline{color:var(--muted);font-size:12px}.param{scroll-margin-top:16px}.param h3{font-size:14px;margin:0 0 4px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.cat h2{margin-bottom:8px}.mods{display:flex;flex-direction:column;gap:4px}
+.mods a{padding:5px 8px;border-radius:6px;display:flex;justify-content:space-between;gap:10px}.mods a:hover{background:var(--accent-soft);text-decoration:none}.mods small{color:var(--muted)}
+footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:640px){.wrap{padding:16px 12px 40px}h1{font-size:20px}th,td{padding:5px 6px;font-size:12px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="crumb"><a href="../index.html">模块目录</a> / 界面元素</div>
+<h1>填写界面元素</h1><div class="sub">模块标识：<code>ui.setValue</code> · 分类：界面元素</div></header>
+<section class="card"><h2>做什么</h2><p>找到输入框并填入内容：优先 UIA 直接填值并读回校验；失败时自动降级为激活窗口+点击+全选+粘贴（可再降级到窗口客户区坐标点击），每一步都尽量校验结果。找不到或填不进去时直接报错并列出候选控件。</p></section>
+<section class="card"><h2>输入参数（15）</h2>
+<table><tr><th>参数</th><th>必填</th><th>控件</th><th>默认值</th><th>说明</th></tr><tr class="param" id="param-hwnd">
+<td><b>限定窗口句柄</b><br><code>hwnd</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>数字</td><td>0</td>
+<td>只在这个窗口里查找控件；填「等待窗口/查找窗口」输出的 hwnd 变量，留 0 表示不限定（整个桌面） 填数字，例如 500、1000；也可以切到「变量 / 表达式」动态计算。</td></tr>
+<tr class="param" id="param-name">
+<td><b>控件名称</b><br><code>name</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>文本</td><td>—</td>
+<td>UIA 名称，子串匹配、忽略大小写；为空名称的控件（如 Everything 搜索框）改用自动化 ID 或类名 填任意文本：一句话、一个词、一个网址或一段路径都可以。</td></tr>
+<tr class="param" id="param-automationId">
+<td><b>自动化 ID</b><br><code>automationId</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>文本</td><td>—</td>
+<td>控件自动化 ID（Win32 控件 ID 常在这里，如 10007），精确匹配 填任意文本：一句话、一个词、一个网址或一段路径都可以。</td></tr>
+<tr class="param" id="param-className">
+<td><b>控件类名</b><br><code>className</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>文本</td><td>—</td>
+<td>控件类名，如 Edit、Button 填任意文本：一句话、一个词、一个网址或一段路径都可以。</td></tr>
+<tr class="param" id="param-controlType">
+<td><b>控件类型</b><br><code>controlType</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>文本</td><td>—</td>
+<td>控件类型，如 编辑框 / 按钮 / Edit / Button 填任意文本：一句话、一个词、一个网址或一段路径都可以。</td></tr>
+<tr class="param" id="param-index">
+<td><b>匹配序号</b><br><code>index</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>数字</td><td>0</td>
+<td>有多个控件都匹配时取第几个，0 表示第一个 填数字，例如 500、1000；也可以切到「变量 / 表达式」动态计算。</td></tr>
+<tr class="param" id="param-descendants">
+<td><b>搜索所有层级</b><br><code>descendants</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>开关（是 / 否）</td><td>是</td>
+<td>勾选后搜索窗口内所有层级的子控件；取消则只查直接子控件 只能选「是」或「否」（true / false）。</td></tr>
+<tr class="param" id="param-timeoutMs">
+<td><b>超时毫秒</b><br><code>timeoutMs</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>数字</td><td>4000</td>
+<td>界面自动化调用最多等多久；目标程序无响应时超时报错，0 表示不限时 填数字，例如 500、1000；也可以切到「变量 / 表达式」动态计算。</td></tr>
+<tr class="param" id="param-required">
+<td><b>找不到即失败</b><br><code>required</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>开关（是 / 否）</td><td>是</td>
+<td>勾选时找不到控件直接报错并列出候选控件；不勾选则返回 found=false/ok=false 继续往下跑 只能选「是」或「否」（true / false）。</td></tr>
+<tr class="param" id="param-text">
+<td><b>要填入的文本</b><br><code>text</code></td>
+<td><span class="tag req">必填</span></td>
+<td>文本</td><td>—</td>
+<td>要填入的内容，会替换输入框里原来的内容 填任意文本：一句话、一个词、一个网址或一段路径都可以。</td></tr>
+<tr class="param" id="param-fallback">
+<td><b>失败时自动降级</b><br><code>fallback</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>开关（是 / 否）</td><td>是</td>
+<td>UIA 直接填值失败或读回不一致时，自动切到通用方案：激活窗口→点击控件中心→全选→粘贴，并再次读回校验 只能选「是」或「否」（true / false）。</td></tr>
+<tr class="param" id="param-x">
+<td><b>兜底点击 X</b><br><code>x</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>数字</td><td>-1</td>
+<td>找不到控件时的兜底点击坐标（相对「限定窗口句柄」的客户区）；-1 表示不用 填数字，例如 500、1000；也可以切到「变量 / 表达式」动态计算。</td></tr>
+<tr class="param" id="param-y">
+<td><b>兜底点击 Y</b><br><code>y</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>数字</td><td>-1</td>
+<td>找不到控件时的兜底点击坐标（相对「限定窗口句柄」的客户区）；-1 表示不用 填数字，例如 500、1000；也可以切到「变量 / 表达式」动态计算。</td></tr>
+<tr class="param" id="param-image">
+<td><b>兜底图像模板</b><br><code>image</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>文本</td><td>—</td>
+<td>找不到控件时的图像兜底：填模板图片路径（PNG/BMP），全屏匹配到后点击匹配区域中心再输入；留空不用 填任意文本：一句话、一个词、一个网址或一段路径都可以。</td></tr>
+<tr class="param" id="param-imageThreshold">
+<td><b>图像相似度阈值</b><br><code>imageThreshold</code></td>
+<td><span class="tag opt">选填</span></td>
+<td>数字</td><td>0.9</td>
+<td>图像匹配的相似度要求 0~1，0.9 比较严格；找不到时可调到 0.8 填数字，例如 500、1000；也可以切到「变量 / 表达式」动态计算。</td></tr>
+</table></section><section class="card"><h2>输出变量（4）</h2>
+<table><tr><th>输出</th><th>类型</th><th>说明</th></tr><tr class="param" id="output-ok">
+<td><b>是否成功</b><br><code>ok</code></td>
+<td>是/否</td>
+<td>在输出右侧填变量名，运行后结果写入该变量。</td></tr>
+<tr class="param" id="output-method">
+<td><b>实际使用的方式</b><br><code>method</code></td>
+<td>文本</td>
+<td>在输出右侧填变量名，运行后结果写入该变量。</td></tr>
+<tr class="param" id="output-value">
+<td><b>写入后读回的内容</b><br><code>value</code></td>
+<td>文本</td>
+<td>在输出右侧填变量名，运行后结果写入该变量。</td></tr>
+<tr class="param" id="output-verified">
+<td><b>是否已读回校验</b><br><code>verified</code></td>
+<td>是/否</td>
+<td>在输出右侧填变量名，运行后结果写入该变量。</td></tr>
+</table></section>
+<section class="card">
+  <h2>参数怎么填</h2>
+  <p>每个参数都有四种填法，在输入框上切换即可；也可以直接在框里敲前缀快速切换。</p>
+  <ul>
+    <li><b>固定</b>：直接输入内容，运行时原样使用。例：<code>500</code>、<code>C:\a.txt</code></li>
+    <li><b>变量</b>：取另一个变量的当前值，填变量名（显示为 <code>@变量名</code>），变量要在「变量」区或前面步骤的输出里定义。</li>
+    <li><b>插值</b>：把文字和变量拼在一起，写带 <code>{变量}</code> 的文本（显示为 <code>$$</code> 开头），例：<code>$$今天{date}</code>；可用 <code>{name:trim:upper}</code> 串联管道（upper / lower / trim / len / lines / json / quote）。</li>
+    <li><b>表达式</b>：做计算或判断，写 <code>$=</code> 开头的式子，例：<code>$=len(text) &gt; 3</code>；支持 <code>+ - * / %</code>、比较、「&amp;&amp;」「||」「!」、「? :」、「??」，常用函数：len upper lower trim contains startsWith endsWith indexOf sub split join replace num int str abs floor ceil round sqrt pow min max if lines。</li>
+    <li><b>快捷写法</b>：在输入框最前面敲 <code>@</code>、<code>$$</code>、<code>$=</code> 会自动切成对应方式。</li>
+    <li><b>拾取</b>：文本类参数右侧的「拾取」按钮拖到目标控件上，松开会把控件信息自动填进输入框。</li>
+  </ul>
+</section>
+<footer>由 GStart 从模块定义自动生成 · 与当前版本模块一一对应</footer>
+</div></body>
+</html>

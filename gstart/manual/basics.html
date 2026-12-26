@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GStart 小白手册（不写代码也能做自动化） — GStart 使用手册</title><meta name="description" content="动作是什么、三步上手、参数怎么填、常见问题——写给不写代码的使用者。"><meta name="theme-color" content="#ffffff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='700' fill='%23fff' text-anchor='middle'%3Ey%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="/yihub-site/assets/styles.css"><style>.gsnav[data-astro-cid-l7yw4u6c]{position:sticky;top:68px;z-index:60;background:#ffffffeb;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}.gsnav-inner[data-astro-cid-l7yw4u6c]{display:flex;align-items:center;gap:28px;height:58px}.gsnav-brand[data-astro-cid-l7yw4u6c]{display:inline-flex;align-items:center;gap:9px;font-weight:750;font-size:.92rem;color:var(--ink);white-space:nowrap}.gsnav-mark[data-astro-cid-l7yw4u6c]{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#0b1220;color:#fff;font-family:var(--mono);font-size:12px;font-weight:800}.gsnav-links[data-astro-cid-l7yw4u6c]{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}.gsnav-links[data-astro-cid-l7yw4u6c]::-webkit-scrollbar{display:none}.gsnav-link[data-astro-cid-l7yw4u6c]{display:inline-flex;align-items:baseline;gap:7px;padding:7px 13px;border-radius:9px;font-size:.86rem;color:var(--muted);white-space:nowrap;transition:background .2s ease,color .2s ease}.gsnav-link[data-astro-cid-l7yw4u6c] b[data-astro-cid-l7yw4u6c]{font-weight:600}.gsnav-link[data-astro-cid-l7yw4u6c] span[data-astro-cid-l7yw4u6c]{font-size:.72rem;color:var(--muted-2)}.gsnav-link[data-astro-cid-l7yw4u6c]:hover{background:#f2f5fa;color:var(--ink)}.gsnav-link[data-astro-cid-l7yw4u6c].active{background:var(--brand-soft);color:var(--brand)}.gsnav-link[data-astro-cid-l7yw4u6c].active span[data-astro-cid-l7yw4u6c]{color:var(--brand);opacity:.7}@media(max-width:720px){.gsnav-inner[data-astro-cid-l7yw4u6c]{gap:12px;height:52px}.gsnav-brand[data-astro-cid-l7yw4u6c] span[data-astro-cid-l7yw4u6c]:last-child{display:none}.gsnav-link[data-astro-cid-l7yw4u6c] span[data-astro-cid-l7yw4u6c]{display:none}}
+.crumb[data-astro-cid-4i75ugx4]{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.78rem;color:var(--muted-2);margin-bottom:18px}.crumb[data-astro-cid-4i75ugx4] a[data-astro-cid-4i75ugx4]{color:var(--muted)}.crumb[data-astro-cid-4i75ugx4] a[data-astro-cid-4i75ugx4]:hover{color:var(--brand)}.doc-section[data-astro-cid-4i75ugx4]{padding:40px 0 72px}.doc-layout[data-astro-cid-4i75ugx4]{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}.doc-aside[data-astro-cid-4i75ugx4]{position:sticky;top:146px;display:grid;gap:14px}.doc-toc[data-astro-cid-4i75ugx4] h2[data-astro-cid-4i75ugx4]{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);margin-bottom:10px}.doc-toc[data-astro-cid-4i75ugx4] ul[data-astro-cid-4i75ugx4]{display:grid;gap:3px;border-left:1px solid var(--line)}.doc-toc[data-astro-cid-4i75ugx4] li[data-astro-cid-4i75ugx4]{padding-left:12px}.doc-toc[data-astro-cid-4i75ugx4] a[data-astro-cid-4i75ugx4]{display:block;padding:3px 0;font-size:.82rem;color:var(--muted);line-height:1.5;transition:color .2s ease}.doc-toc[data-astro-cid-4i75ugx4] a[data-astro-cid-4i75ugx4]:hover{color:var(--brand)}.doc-aside-tip[data-astro-cid-4i75ugx4]{font-size:.78rem;color:var(--muted);padding:12px 14px;border-radius:10px;background:#f8fafd;border:1px solid var(--line);line-height:1.6}.doc-aside-tip[data-astro-cid-4i75ugx4] a[data-astro-cid-4i75ugx4]{color:var(--brand);font-weight:600}.doc-pager[data-astro-cid-4i75ugx4]{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}.pager-item[data-astro-cid-4i75ugx4]{display:grid;gap:4px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s ease,transform .2s ease}.pager-item[data-astro-cid-4i75ugx4] span[data-astro-cid-4i75ugx4]{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--muted-2)}.pager-item[data-astro-cid-4i75ugx4] b[data-astro-cid-4i75ugx4]{font-size:.88rem;font-weight:650;color:var(--ink)}.pager-item[data-astro-cid-4i75ugx4].next{text-align:right}a[data-astro-cid-4i75ugx4].pager-item:hover{border-color:var(--brand-line);transform:translateY(-2px)}.pager-item[data-astro-cid-4i75ugx4].is-empty{opacity:.5}@media(max-width:1024px){.doc-layout[data-astro-cid-4i75ugx4]{grid-template-columns:1fr;gap:28px}.doc-aside[data-astro-cid-4i75ugx4]{position:static}.doc-toc[data-astro-cid-4i75ugx4] ul[data-astro-cid-4i75ugx4]{grid-template-columns:repeat(2,minmax(0,1fr));display:grid;border-left:none}.doc-toc[data-astro-cid-4i75ugx4] li[data-astro-cid-4i75ugx4]{padding-left:0}}@media(max-width:640px){.doc-pager[data-astro-cid-4i75ugx4]{grid-template-columns:1fr}.pager-item[data-astro-cid-4i75ugx4].next{text-align:left}.doc-toc[data-astro-cid-4i75ugx4] ul[data-astro-cid-4i75ugx4]{grid-template-columns:1fr}}
+</style></head> <body> <div class="bg-fx" aria-hidden="true"></div> <header id="site-header"> <div class="container nav-inner"> <a class="logo" href="/yihub-site/" aria-label="yihub.cc 首页"> <span class="logo-mark" aria-hidden="true">Y</span> <span>yihub.cc</span> </a> <nav class="nav-links" aria-label="主导航"> <a href="/yihub-site/products.html" class="active" aria-current="page">产品矩阵</a><a href="/yihub-site/services.html">服务范围</a><a href="/yihub-site/about.html">关于</a><a href="/yihub-site/changelog.html">更新日志</a> </nav> <div class="nav-actions"> <a class="btn btn-primary" href="/yihub-site/contact.html">微信咨询</a> </div> <button class="menu-btn" id="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu"> <span></span><span></span><span></span> </button> </div> <nav class="mobile-menu" id="mobile-menu" aria-label="移动端导航"> <a href="/yihub-site/">首页</a> <a href="/yihub-site/products.html" class="active" aria-current="page">产品矩阵</a><a href="/yihub-site/services.html">服务范围</a><a href="/yihub-site/about.html">关于</a><a href="/yihub-site/changelog.html">更新日志</a> <a class="btn btn-primary btn-block" href="/yihub-site/contact.html">微信咨询</a> </nav> </header> <main id="top">  <section class="page-hero" data-astro-cid-4i75ugx4> <div class="container" data-astro-cid-4i75ugx4> <nav class="crumb" aria-label="面包屑" data-astro-cid-4i75ugx4> <a href="/yihub-site/gstart/" data-astro-cid-4i75ugx4>GStart</a> <span aria-hidden="true" data-astro-cid-4i75ugx4>/</span> <a href="/yihub-site/gstart/manual/" data-astro-cid-4i75ugx4>使用手册</a> <span aria-hidden="true" data-astro-cid-4i75ugx4>/</span> <span aria-current="page" data-astro-cid-4i75ugx4>GStart 小白手册（不写代码也能做自动化）</span> </nav> <div class="sec-head reveal" data-astro-cid-4i75ugx4> <h1 data-astro-cid-4i75ugx4>GStart 小白手册（不写代码也能做自动化）</h1> <p class="sec-sub" data-astro-cid-4i75ugx4>动作是什么、三步上手、参数怎么填、常见问题——写给不写代码的使用者。</p> </div> </div> </section> <nav class="gsnav" aria-label="GStart 内容导航" data-astro-cid-l7yw4u6c> <div class="container gsnav-inner" data-astro-cid-l7yw4u6c> <a class="gsnav-brand" href="/yihub-site/gstart/" data-astro-cid-l7yw4u6c> <span class="gsnav-mark" aria-hidden="true" data-astro-cid-l7yw4u6c>G</span> <span data-astro-cid-l7yw4u6c>GStart</span> </a> <div class="gsnav-links" data-astro-cid-l7yw4u6c> <a href="/yihub-site/gstart/" class="gsnav-link" data-astro-cid-l7yw4u6c> <b data-astro-cid-l7yw4u6c>产品介绍</b> <span data-astro-cid-l7yw4u6c>能做什么</span> </a><a href="/yihub-site/gstart/manual/" class="gsnav-link active" aria-current="page" data-astro-cid-l7yw4u6c> <b data-astro-cid-l7yw4u6c>使用手册</b> <span data-astro-cid-l7yw4u6c>小白也能上手</span> </a><a href="/yihub-site/gstart/help/" class="gsnav-link" data-astro-cid-l7yw4u6c> <b data-astro-cid-l7yw4u6c>模块 API</b> <span data-astro-cid-l7yw4u6c>92 个模块</span> </a> </div> </div> </nav> <section class="doc-section" data-astro-cid-4i75ugx4> <div class="container doc-layout" data-astro-cid-4i75ugx4> <aside class="doc-aside" data-astro-cid-4i75ugx4> <div class="doc-toc" data-astro-cid-4i75ugx4> <h2 data-astro-cid-4i75ugx4>本页目录</h2> <ul data-astro-cid-4i75ugx4> <li data-astro-cid-4i75ugx4><a href="#1-动作是什么" data-astro-cid-4i75ugx4>1. 动作是什么</a></li><li data-astro-cid-4i75ugx4><a href="#2-三步上手" data-astro-cid-4i75ugx4>2. 三步上手</a></li><li data-astro-cid-4i75ugx4><a href="#3-编辑器界面速查" data-astro-cid-4i75ugx4>3. 编辑器界面速查</a></li><li data-astro-cid-4i75ugx4><a href="#4-参数怎么填四种输入方式" data-astro-cid-4i75ugx4>4. 参数怎么填（四种输入方式）</a></li><li data-astro-cid-4i75ugx4><a href="#5-模块分类速览" data-astro-cid-4i75ugx4>5. 模块分类速览</a></li><li data-astro-cid-4i75ugx4><a href="#6-常见问题" data-astro-cid-4i75ugx4>6. 常见问题</a></li><li data-astro-cid-4i75ugx4><a href="#7-进一步学习" data-astro-cid-4i75ugx4>7. 进一步学习</a></li> </ul> </div> <div class="doc-aside-tip" data-astro-cid-4i75ugx4>
+查某个模块的参数？<a href="/yihub-site/gstart/help/" data-astro-cid-4i75ugx4>模块 API 帮助 →</a> </div> </aside> <article class="doc" data-astro-cid-4i75ugx4> <blockquote>
+<p>这份手册写给<strong>不写代码</strong>的使用者：只讲“我要做一件事，该怎么点、怎么填”。
+想查某个模块的具体参数，请看同目录的《模块参考手册.md》；想直接抄现成配方，看《场景配方.md》。</p>
+</blockquote>
+<hr>
+<h2 id="1-动作是什么">1. 动作是什么</h2>
+<p>一个「动作」就是<strong>一串按顺序执行的步骤</strong>。比如：</p>
+<ol>
+<li>拿到你选中的文字 → 2. 把它转成大写 → 3. 把结果发回原来的窗口。</li>
+</ol>
+<p>你不需要写代码，只要在动作工作台里「加步骤、填参数」。软件里已经准备好了 <strong>92 个现成模块</strong>，覆盖文字处理、文件、剪贴板、窗口、系统、网络、表格和 AI 等场景，每个模块就是把一种能力做成了填空。</p>
+<hr>
+<h2 id="2-三步上手">2. 三步上手</h2>
+<h3 id="第一步打开动作工作台">第一步：打开动作工作台</h3>
+<p>主窗口右上角菜单（三条横线）→ 点「<strong>动作工作台</strong>」。工作台有三个页签：</p>
+<table>
+<thead>
+<tr>
+<th>页签</th>
+<th>用来做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编辑</td>
+<td>新建、修改、试运行动作</td>
+</tr>
+<tr>
+<td>执行记录</td>
+<td>看每个动作每次运行成功还是失败、哪一步出错</td>
+</tr>
+<tr>
+<td>触发</td>
+<td>设置「什么时候自动运行这个动作」（场景 / 规则）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="第二步先抄一个现成示例最省事">第二步：先抄一个现成示例（最省事）</h3>
+<ol>
+<li>在工作台工具栏点「<strong>示例动作</strong>」。</li>
+<li>从列表里挑一个最接近你需求的，点一下载入编辑器。</li>
+<li>按实际需要改几个参数（例如把示例里的路径改成你的路径）。</li>
+<li>点「<strong>校验</strong>」→ 显示“校验通过”。</li>
+<li>点「<strong>试运行</strong>」，看执行记录里的结果。</li>
+<li>满意后点「<strong>创建</strong> / <strong>保存</strong>」，这个动作就存进动作库了。</li>
+</ol>
+<blockquote>
+<p>已经有 32 个示例，覆盖剪贴板、文字整理、日期、文件搜索、截图、窗口信息、Excel 自动化等，详见《场景配方.md》。</p>
+</blockquote>
+<h3 id="第三步自己拼一个动作">第三步：自己拼一个动作</h3>
+<ol>
+<li>左侧点「<strong>新建</strong>」，在右侧填「动作名称」。</li>
+<li>中间上方有「搜索模块」框，也可以按分类翻模块库。</li>
+<li>先在步骤列表里<strong>选一个步骤位置</strong>，再点模块右边的「<strong>+</strong>」，模块就加进去了。</li>
+<li>点右侧的步骤，下面会出现<strong>这个模块的一句话说明</strong>，以及<strong>每个参数下面直接写着怎么填</strong>的提示。</li>
+<li>需要把某一步的结果留给后面用时：在「输出 → 保存到变量」里给输出起个变量名（比如 <code>text</code>）。</li>
+<li>后面的步骤里就能用 <code>{text}</code> 引用它（见第 4 节）。</li>
+<li>「校验」→「试运行」→「保存」。</li>
+</ol>
+<hr>
+<h2 id="3-编辑器界面速查">3. 编辑器界面速查</h2>
+<ul>
+<li><strong>左侧模块库</strong>：搜索框输入模块名称或分类关键字，点击模块行右侧的「+」添加。</li>
+<li><strong>中间步骤列表</strong>：显示动作的步骤顺序；容器类步骤（如果、循环、步骤组）可以把子步骤拖/放进去。</li>
+<li><strong>右侧步骤详情</strong>：从上到下依次是——模块说明（当前步骤是干什么的）、参数列表（每个参数下面有灰色小字提示）、输出变量（给结果起名以便后续使用）。</li>
+<li><strong>变量面板</strong>：「变量」区域可以提前声明变量、填默认值、勾选“作为状态保存”。</li>
+<li><strong>按钮</strong>：「校验」检查步骤有没有填错；「试运行」立刻跑一遍看结果；「创建 / 保存」把动作存进库。</li>
+</ul>
+<blockquote>
+<p>小技巧：参数输入框右边的「<strong>拾取</strong>」按钮可以拖到目标窗口的按钮/输入框上，松开自动填入控件信息，不用手敲。</p>
+</blockquote>
+<hr>
+<h2 id="4-参数怎么填四种输入方式">4. 参数怎么填（四种输入方式）</h2>
+<p>每个参数左边都有一个下拉框，决定这个值从哪里来：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>含义</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定</td>
+<td>直接写死的文字</td>
+<td>“你好”、<code>%Y-%m-%d</code>、路径等固定内容</td>
+</tr>
+<tr>
+<td>变量</td>
+<td>直接取一个变量的值（一个整体）</td>
+<td>把列表变量传给「列表操作」「合并成文本」这类模块</td>
+</tr>
+<tr>
+<td>插值</td>
+<td>在文字里用 <code>{变量名}</code> 拼接</td>
+<td>“字符数：<code>{chars}</code>”、<code>https://xxx?q={text}</code></td>
+</tr>
+<tr>
+<td>表达式</td>
+<td>以 <code>$=</code> 开头做计算或比较</td>
+<td><code>$={count} > 0</code>、<code>$={a} + {b}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>插值</strong>是最常用的：参数值以 <code>$$</code> 开头，里面用 <code>{变量名}</code> 占位。例如：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>$$今天的日期是 {date}，共有 {count} 条</span></span></code></pre>
+<blockquote>
+<p>一定要注意 <code>{ }</code> 花括号不能省：只写 <code>$$text</code> 不会被当成变量，而是原样输出 <code>text</code> 这两个字母。</p>
+</blockquote>
+<p><strong>变量名从哪来？</strong></p>
+<ul>
+<li>前面的步骤在「输出 → 保存到变量」里填的名字；</li>
+<li>或者你在「变量」区里自己新建的名字。</li>
+<li>写 <code>{变量名}</code> 时名字必须完全一致；校验时如果提示“引用了未声明的变量”，去变量区加上同名变量或改对名字。</li>
+</ul>
+<hr>
+<h2 id="5-模块分类速览">5. 模块分类速览</h2>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>能做什么</th>
+<th>代表模块</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础</td>
+<td>等待、发送文字、打开网址、启动程序</td>
+<td>等待时间、发送文本到窗口、打开网址、运行程序或打开文件</td>
+</tr>
+<tr>
+<td>文本处理</td>
+<td>大小写、去空白、拆行、合并、JSON 取值、正则、字数统计</td>
+<td>文本处理、拆分文本为列表、提取 JSON 内容、正则匹配/替换</td>
+</tr>
+<tr>
+<td>计算与比较</td>
+<td>赋值、比较、列表操作、词典操作</td>
+<td>赋值、比较、列表操作、词典操作</td>
+</tr>
+<tr>
+<td>程序流程</td>
+<td>如果、循环、子程序、调用其它动作、等待按键/剪贴板</td>
+<td>如果/否则、每个、重复、等待按键、等待剪贴板变化</td>
+</tr>
+<tr>
+<td>键鼠输入</td>
+<td>取选中文字、鼠标点击移动滚动、多步输入</td>
+<td>获取选中的文本、鼠标操作</td>
+</tr>
+<tr>
+<td>剪贴板</td>
+<td>读写文字、读写图片、读文件列表</td>
+<td>读取剪贴板文本、写入剪贴板文本、保存剪贴板图片</td>
+</tr>
+<tr>
+<td>文件操作</td>
+<td>读写文本、复制移动删除、列目录、搜索、临时路径</td>
+<td>读取文本文件、写入文本文件、列出目录、搜索文件</td>
+</tr>
+<tr>
+<td>窗口控制</td>
+<td>查找/等待/激活/关闭窗口</td>
+<td>查找窗口、等待窗口出现、激活窗口</td>
+</tr>
+<tr>
+<td>界面元素</td>
+<td>按名称找控件、填值、取值、点击、按图找位置</td>
+<td>查找界面元素、填写界面元素、点击界面元素、查找屏幕图像</td>
+</tr>
+<tr>
+<td>界面组件</td>
+<td>弹窗、输入框、表单、选择</td>
+<td>弹窗提示或确认、用户输入、多字段表单</td>
+</tr>
+<tr>
+<td>网络服务</td>
+<td>发 HTTP 请求、下载、网页转文本、编码解码</td>
+<td>发送 HTTP 请求、下载文件、URL 编码、Base64 编码</td>
+</tr>
+<tr>
+<td>系统</td>
+<td>日期时间、时间计算、环境变量、进程、注册表、截图、提示音</td>
+<td>日期时间、计算时间、屏幕截图、结束进程</td>
+</tr>
+<tr>
+<td>办公与数据</td>
+<td>CSV 与 JSON 互转、Excel 互通</td>
+<td>读取 CSV 表格、生成 CSV 表格</td>
+</tr>
+<tr>
+<td>脚本</td>
+<td>运行 JS / PowerShell / Python</td>
+<td>运行 JS/TS 脚本、运行外部脚本</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>调用大模型对话</td>
+<td>调用 AI 大模型</td>
+</tr>
+</tbody>
+</table>
+<p>每个模块的完整参数说明见《模块参考手册.md》。软件里也能直接查：动作工作台中**任意模块右侧的「?」**都会打开该模块的帮助文档（步骤行、选中步骤标题、每个属性/输出旁都有「?」），点属性旁的「?」会自动定位到对应参数的说明。文档地址在「设置 → 帮助文档地址」里配置，留空用程序自带文档，填站点地址后即可切到在线版。</p>
+<hr>
+<h2 id="6-常见问题">6. 常见问题</h2>
+<p><strong>Q：示例能直接跑吗？</strong>
+大多数示例可以直接点「试运行」。但带占位内容的示例要先改成你的实际情况，例如：</p>
+<ul>
+<li>「启动程序并自动登录」里的 <code>C:\Path\To\App.exe</code>、<code>用户名</code>、<code>密码</code>、<code>登录</code> 都要换成真实程序；</li>
+<li>「读取文本文件并弹窗」里的 <code>C:\Users\Public\readme.txt</code> 换成真实文件路径。</li>
+</ul>
+<p><strong>Q：为什么“发送文本到窗口”没反应 / 发错地方？</strong>
+它发到<strong>当前活动窗口</strong>。如果动作第一步弹出了面板或输入框，焦点可能还在别的窗口。可以加一步「等待时间」（200~500 毫秒）再发送；如果目标窗口对粘贴不敏感，把「发送方式」改成「逐字符键入」。</p>
+<p><strong>Q：为什么取不到选中的文字？</strong>
+「获取选中的文本」默认「自动」会先试直接读取，再试模拟复制。个别程序两种都不支持；确认目标程序里文字确实处于选中状态，或改用「读取剪贴板文本」配合手动复制。</p>
+<p><strong>Q：读中文文件乱码？</strong>
+在「读取文本文件」里把「编码」从“自动”改成「GBK/GB2312」再试。</p>
+<p><strong>Q：找不到按钮 / 输入框怎么办？</strong>
+先用「列出窗口控件」把目标窗口里控件的名称列出来，再用「查找界面元素」「填写界面元素」「点击界面元素」按名称操作；也可以回到编辑器，点参数右边的「拾取」按钮，拖到目标控件上松开。</p>
+<p><strong>Q：AI 功能需要什么？</strong>
+默认使用 DeepSeek 大模型（<code>deepseek-flash</code>）。到主窗口菜单「<strong>设置 → AI 大模型</strong>」：在下拉框里选服务商（内置 DeepSeek、通义千问、Kimi、智谱 GLM、豆包、腾讯混元、硅基流动，也可选「自定义」），接口地址和默认模型会自动填好，你也可以手工改成别的地址或模型；填上你的 API Key 即可，<strong>输入后会自动保存</strong>（不用再点保存按钮，离开输入框或停手半秒就写入，右侧显示「已自动保存」）。配置只保存在本机；AI 生成动作、AI 智能整理、AI 整理软件共用这一份配置，输入一次下次自动沿用，无需重复填写。没有 Key 也能用：示例动作、模块库和手动搭建全部离线可用。</p>
+<p><strong>Q：动作做好了，怎么让它自动运行？</strong></p>
+<ul>
+<li>工作台「<strong>触发</strong>」页：给动作绑定场景和触发规则（比如定时、启动时、窗口出现等）；</li>
+<li>或主窗口菜单里的「<strong>计划任务</strong>」；</li>
+<li>也可以在主界面给动作设置全局热键 / 面板按钮，一键触发。</li>
+</ul>
+<p><strong>Q：会不会误删文件 / 误操作？</strong>
+涉及删除、改注册表、结束进程、运行外部脚本的步骤属于敏感操作，运行前请确认路径和目标；工作台顶部有「执行记录」可以回看每一步的结果。建议先在「试运行」里确认无误再绑定自动触发。</p>
+<hr>
+<h2 id="7-进一步学习">7. 进一步学习</h2>
+<ul>
+<li>《模块参考手册.md》：92 个模块逐个说明参数、默认值、输出变量。</li>
+<li>《场景配方.md》：按场景分类的 32 个现成配方 + 改法提示。</li>
+</ul> </article> </div> <div class="container" data-astro-cid-4i75ugx4> <nav class="doc-pager" aria-label="手册翻页" data-astro-cid-4i75ugx4> <span class="pager-item is-empty" data-astro-cid-4i75ugx4> <span data-astro-cid-4i75ugx4>上一篇</span> <b data-astro-cid-4i75ugx4>没有了</b> </span> <a class="pager-item next" href="/yihub-site/gstart/manual/recipes.html" data-astro-cid-4i75ugx4> <span data-astro-cid-4i75ugx4>下一篇</span> <b data-astro-cid-4i75ugx4>GStart 场景配方（32 个现成示例 + 改法）</b> </a> </nav> </div> </section>  </main> <footer> <div class="container"> <div class="footer-grid"> <div class="footer-brand"> <a class="logo" href="/yihub-site/"> <span class="logo-mark" aria-hidden="true">Y</span> <span>yihub.cc</span> </a> <p>软件产品与定制开发服务。把想法做成能长期运行的产品，持续更新。</p> </div> <div class="footer-col"> <h4>产品与服务</h4> <ul> <li><a href="/yihub-site/products.html">产品矩阵</a></li> <li><a href="/yihub-site/gstart/">GStart · 极速启动</a></li> <li><a href="/yihub-site/gstart/manual/">GStart 使用手册</a></li> <li><a href="/yihub-site/gstart/help/">GStart 模块 API</a></li> <li><a href="/yihub-site/services.html#services">微信小程序</a></li><li><a href="/yihub-site/services.html#services">移动 App</a></li><li><a href="/yihub-site/services.html#services">桌面软件</a></li><li><a href="/yihub-site/services.html#services">网站建设</a></li><li><a href="/yihub-site/services.html#services">管理系统</a></li> </ul> </div> <div class="footer-col"> <h4>更多</h4> <ul> <li><a href="/yihub-site/services.html#engage">合作方式</a></li><li><a href="/yihub-site/services.html#process">合作流程</a></li><li><a href="/yihub-site/about.html">关于</a></li><li><a href="/yihub-site/about.html#tech">技术能力</a></li><li><a href="/yihub-site/changelog.html">更新日志</a></li><li><a href="/yihub-site/contact.html#faq">常见问题</a></li><li><a href="/yihub-site/contact.html">微信咨询</a></li> </ul> </div> </div> <div class="footer-bottom"> <span>© <span id="year">2026</span> yihub.cc · 软件产品与定制开发</span> <span>小程序 · App · 桌面软件 · 网站 · 管理系统 · AI 技能</span> </div> </div> </footer> <script src="/yihub-site/assets/main.js"></script> </body> </html>

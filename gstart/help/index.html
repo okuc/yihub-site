@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模块目录 - GStart 模块帮助</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f8fb;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--accent-soft:#eff6ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--line:#334155;--accent:#60a5fa;--accent-soft:#1e3a8a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{margin-bottom:18px}.crumb{color:var(--muted);font-size:12px;margin-bottom:6px}h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);font-size:13px}code{font-family:Consolas,"Cascadia Mono",monospace;background:var(--accent-soft);color:var(--accent);padding:1px 5px;border-radius:4px;font-size:12.5px;word-break:break-all}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.tip{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 6px 6px 0;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--accent-soft);white-space:nowrap}
+.tag{display:inline-block;padding:0 6px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:11px;line-height:18px;white-space:nowrap}
+.tag.req{background:#fee4e2;color:#b42318}.tag.opt{background:#f1f5f9;color:var(--muted)}
+li{margin-bottom:5px}.optline{color:var(--muted);font-size:12px}.param{scroll-margin-top:16px}.param h3{font-size:14px;margin:0 0 4px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.cat h2{margin-bottom:8px}.mods{display:flex;flex-direction:column;gap:4px}
+.mods a{padding:5px 8px;border-radius:6px;display:flex;justify-content:space-between;gap:10px}.mods a:hover{background:var(--accent-soft);text-decoration:none}.mods small{color:var(--muted)}
+footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:640px){.wrap{padding:16px 12px 40px}h1{font-size:20px}th,td{padding:5px 6px;font-size:12px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="crumb">GStart 帮助中心</div><h1>模块库目录</h1>
+<div class="sub">共 92 个模块，点名称查看「做什么、参数怎么填、结果放哪」。</div></header>
+<div class="cats"><section class="cat card"><h2 id="cat-base">基础</h2><div class="mods">
+<a href="modules/app.openUrl.html"><span>打开网址</span><small>app.openUrl</small></a>
+<a href="modules/app.runOrOpen.html"><span>运行程序或打开文件</span><small>app.runOrOpen</small></a>
+<a href="modules/core.outputText.html"><span>发送文本到窗口</span><small>core.outputText</small></a>
+<a href="modules/core.sleep.html"><span>等待时间</span><small>core.sleep</small></a>
+</div></section><section class="cat card"><h2 id="cat-text">文本处理</h2><div class="mods">
+<a href="modules/text.join.html"><span>列表合并成文本</span><small>text.join</small></a>
+<a href="modules/text.jsonExtract.html"><span>提取 JSON 内容</span><small>text.jsonExtract</small></a>
+<a href="modules/text.process.html"><span>文本处理</span><small>text.process</small></a>
+<a href="modules/text.regex.html"><span>正则匹配/替换</span><small>text.regex</small></a>
+<a href="modules/text.split.html"><span>拆分文本为列表</span><small>text.split</small></a>
+<a href="modules/text.stats.html"><span>字数统计</span><small>text.stats</small></a>
+</div></section><section class="cat card"><h2 id="cat-calc">计算与比较</h2><div class="mods">
+<a href="modules/core.assign.html"><span>赋值</span><small>core.assign</small></a>
+<a href="modules/data.compare.html"><span>比较</span><small>data.compare</small></a>
+<a href="modules/data.dict.html"><span>词典操作</span><small>data.dict</small></a>
+<a href="modules/data.list.html"><span>列表操作</span><small>data.list</small></a>
+</div></section><section class="cat card"><h2 id="cat-flow">程序流程</h2><div class="mods">
+<a href="modules/app.callAction.html"><span>调用其它动作</span><small>app.callAction</small></a>
+<a href="modules/flow.break.html"><span>跳出循环</span><small>flow.break</small></a>
+<a href="modules/flow.callProc.html"><span>调用子程序</span><small>flow.callProc</small></a>
+<a href="modules/flow.comment.html"><span>注释</span><small>flow.comment</small></a>
+<a href="modules/flow.continue.html"><span>跳过后续步骤</span><small>flow.continue</small></a>
+<a href="modules/flow.for.html"><span>每个（遍历列表）</span><small>flow.for</small></a>
+<a href="modules/flow.group.html"><span>步骤组</span><small>flow.group</small></a>
+<a href="modules/flow.if.html"><span>如果 / 否则</span><small>flow.if</small></a>
+<a href="modules/flow.repeat.html"><span>重复（固定次数）</span><small>flow.repeat</small></a>
+<a href="modules/flow.return.html"><span>停止（返回）</span><small>flow.return</small></a>
+<a href="modules/flow.waitClipboard.html"><span>等待剪贴板变化</span><small>flow.waitClipboard</small></a>
+<a href="modules/flow.waitKey.html"><span>等待按键</span><small>flow.waitKey</small></a>
+<a href="modules/flow.while.html"><span>当（条件循环）</span><small>flow.while</small></a>
+</div></section><section class="cat card"><h2 id="cat-kbmouse">键鼠输入</h2><div class="mods">
+<a href="modules/core.getSelection.html"><span>获取选中的文本</span><small>core.getSelection</small></a>
+<a href="modules/input.mouse.html"><span>鼠标操作</span><small>input.mouse</small></a>
+<a href="modules/input.script.html"><span>多步骤输入</span><small>input.script</small></a>
+</div></section><section class="cat card"><h2 id="cat-clipboard">剪贴板</h2><div class="mods">
+<a href="modules/clip.readFiles.html"><span>读取剪贴板文件列表</span><small>clip.readFiles</small></a>
+<a href="modules/clip.readImage.html"><span>保存剪贴板图片</span><small>clip.readImage</small></a>
+<a href="modules/clip.readText.html"><span>读取剪贴板文本</span><small>clip.readText</small></a>
+<a href="modules/clip.writeImage.html"><span>写入剪贴板图片</span><small>clip.writeImage</small></a>
+<a href="modules/clip.writeText.html"><span>写入剪贴板文本</span><small>clip.writeText</small></a>
+</div></section><section class="cat card"><h2 id="cat-file">文件操作</h2><div class="mods">
+<a href="modules/file.copy.html"><span>复制文件</span><small>file.copy</small></a>
+<a href="modules/file.delete.html"><span>删除文件或目录</span><small>file.delete</small></a>
+<a href="modules/file.exists.html"><span>判断路径是否存在</span><small>file.exists</small></a>
+<a href="modules/file.info.html"><span>获取文件信息</span><small>file.info</small></a>
+<a href="modules/file.listDir.html"><span>列出目录</span><small>file.listDir</small></a>
+<a href="modules/file.makeDir.html"><span>创建目录</span><small>file.makeDir</small></a>
+<a href="modules/file.move.html"><span>移动或重命名</span><small>file.move</small></a>
+<a href="modules/file.pathInfo.html"><span>路径处理</span><small>file.pathInfo</small></a>
+<a href="modules/file.readText.html"><span>读取文本文件</span><small>file.readText</small></a>
+<a href="modules/file.search.html"><span>搜索文件</span><small>file.search</small></a>
+<a href="modules/file.tempPath.html"><span>生成临时文件路径</span><small>file.tempPath</small></a>
+<a href="modules/file.writeText.html"><span>写入文本文件</span><small>file.writeText</small></a>
+</div></section><section class="cat card"><h2 id="cat-window">窗口控制</h2><div class="mods">
+<a href="modules/win.activate.html"><span>激活窗口</span><small>win.activate</small></a>
+<a href="modules/win.close.html"><span>关闭窗口</span><small>win.close</small></a>
+<a href="modules/win.find.html"><span>查找窗口</span><small>win.find</small></a>
+<a href="modules/win.list.html"><span>列出当前窗口</span><small>win.list</small></a>
+<a href="modules/win.wait.html"><span>等待窗口出现</span><small>win.wait</small></a>
+</div></section><section class="cat card"><h2 id="cat-ui-element">界面元素</h2><div class="mods">
+<a href="modules/ui.click.html"><span>点击界面元素</span><small>ui.click</small></a>
+<a href="modules/ui.findElement.html"><span>查找界面元素</span><small>ui.findElement</small></a>
+<a href="modules/ui.getValue.html"><span>读取界面元素文本</span><small>ui.getValue</small></a>
+<a href="modules/ui.listElements.html"><span>列出窗口控件</span><small>ui.listElements</small></a>
+<a href="modules/ui.setValue.html"><span>填写界面元素</span><small>ui.setValue</small></a>
+</div></section><section class="cat card"><h2 id="cat-ui-dialog">界面组件</h2><div class="mods">
+<a href="modules/ui.findImage.html"><span>查找屏幕图像</span><small>ui.findImage</small></a>
+<a href="modules/ui.form.html"><span>多字段表单</span><small>ui.form</small></a>
+<a href="modules/ui.input.html"><span>用户输入</span><small>ui.input</small></a>
+<a href="modules/ui.menu.html"><span>显示菜单</span><small>ui.menu</small></a>
+<a href="modules/ui.messageBox.html"><span>弹窗提示或确认</span><small>ui.messageBox</small></a>
+<a href="modules/ui.select.html"><span>用户选择</span><small>ui.select</small></a>
+</div></section><section class="cat card"><h2 id="cat-network">网络服务</h2><div class="mods">
+<a href="modules/net.base64Decode.html"><span>Base64 解码</span><small>net.base64Decode</small></a>
+<a href="modules/net.base64Encode.html"><span>Base64 编码</span><small>net.base64Encode</small></a>
+<a href="modules/net.download.html"><span>下载文件</span><small>net.download</small></a>
+<a href="modules/net.htmlText.html"><span>HTML 转纯文本</span><small>net.htmlText</small></a>
+<a href="modules/net.jsonFormat.html"><span>JSON 格式化</span><small>net.jsonFormat</small></a>
+<a href="modules/net.urlDecode.html"><span>URL 解码</span><small>net.urlDecode</small></a>
+<a href="modules/net.urlEncode.html"><span>URL 编码</span><small>net.urlEncode</small></a>
+</div></section><section class="cat card"><h2 id="cat-network-basic">网络</h2><div class="mods">
+<a href="modules/net.http.html"><span>发送 HTTP 请求</span><small>net.http</small></a>
+</div></section><section class="cat card"><h2 id="cat-system">系统</h2><div class="mods">
+<a href="modules/sys.computeTime.html"><span>计算时间</span><small>sys.computeTime</small></a>
+<a href="modules/sys.dateTime.html"><span>日期时间</span><small>sys.dateTime</small></a>
+<a href="modules/sys.envVar.html"><span>环境变量</span><small>sys.envVar</small></a>
+<a href="modules/sys.foreground.html"><span>获取前台窗口信息</span><small>sys.foreground</small></a>
+<a href="modules/sys.getFolderPath.html"><span>获取系统文件夹</span><small>sys.getFolderPath</small></a>
+<a href="modules/sys.killProcess.html"><span>结束进程</span><small>sys.killProcess</small></a>
+<a href="modules/sys.playSound.html"><span>播放提示音</span><small>sys.playSound</small></a>
+<a href="modules/sys.processInfo.html"><span>查询进程是否在运行</span><small>sys.processInfo</small></a>
+<a href="modules/sys.processList.html"><span>列出进程</span><small>sys.processList</small></a>
+<a href="modules/sys.registryRead.html"><span>读取注册表</span><small>sys.registryRead</small></a>
+<a href="modules/sys.registryWrite.html"><span>写入注册表</span><small>sys.registryWrite</small></a>
+<a href="modules/sys.screenshot.html"><span>屏幕截图</span><small>sys.screenshot</small></a>
+</div></section><section class="cat card"><h2 id="cat-office">办公与数据</h2><div class="mods">
+<a href="modules/office.csvRead.html"><span>读取 CSV 表格</span><small>office.csvRead</small></a>
+<a href="modules/office.csvToJson.html"><span>CSV 转对象数组</span><small>office.csvToJson</small></a>
+<a href="modules/office.csvWrite.html"><span>生成 CSV 表格</span><small>office.csvWrite</small></a>
+<a href="modules/office.jsonToCsv.html"><span>对象数组转 CSV</span><small>office.jsonToCsv</small></a>
+</div></section><section class="cat card"><h2 id="cat-script">脚本</h2><div class="mods">
+<a href="modules/script.external.html"><span>运行外部脚本</span><small>script.external</small></a>
+<a href="modules/script.js.html"><span>运行 JS/TS 脚本</span><small>script.js</small></a>
+</div></section><section class="cat card"><h2 id="cat-ai">AI</h2><div class="mods">
+<a href="modules/ai.call.html"><span>调用 AI 大模型</span><small>ai.call</small></a>
+</div></section><section class="cat card"><h2 id="cat-window-basic">窗口</h2><div class="mods">
+<a href="modules/app.activate.html"><span>激活窗口</span><small>app.activate</small></a>
+</div></section><section class="cat card"><h2 id="cat-run">运行</h2><div class="mods">
+<a href="modules/app.runScript.html"><span>运行脚本/程序</span><small>app.runScript</small></a>
+</div></section></div>
+<footer>由 GStart 从模块定义自动生成 · 与当前版本模块一一对应</footer>
+</div></body>
+</html>
